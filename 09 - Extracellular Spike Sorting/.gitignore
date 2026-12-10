@@ -1,0 +1,13 @@
+# Source recordings and local analysis outputs
+*.mat
+*.zip
+*.npz
+*.bin
+spike_sorting_output/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.venv/
+*.egg-info/
