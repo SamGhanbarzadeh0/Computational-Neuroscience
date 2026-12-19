@@ -1,0 +1,154 @@
+{
+  "project_source_year": 2019,
+  "config": {
+    "dt_unit": "ms",
+    "low_hz": 300.0,
+    "high_hz": 3000.0,
+    "filter_order": 3,
+    "polarity": "positive",
+    "threshold_sigma": 4.0,
+    "refractory_detect_ms": 0.8,
+    "pre_samples": 30,
+    "waveform_samples": 70,
+    "n_pcs": 5,
+    "feature_method": "db4_ks_weighted_pca",
+    "wavelet_coeffs": 10,
+    "fixed_k": 3,
+    "max_k": 8,
+    "seed": 2019,
+    "onset_peak_min_samples": 12,
+    "onset_peak_max_samples": 36,
+    "onset_peak_center_samples": 23,
+    "fcm_m": 1.4,
+    "fcm_restarts": 10,
+    "som_epochs": 12,
+    "som_restarts": 5,
+    "gmeans_alpha": 0.01,
+    "gmeans_min_n": 45,
+    "pg_alpha": 0.01,
+    "pg_n_projections": 4,
+    "pg_holdout": 0.3,
+    "pg_max_k": 8,
+    "hdbscan_min_cluster_size": 22,
+    "hdbscan_min_samples": 5,
+    "gmeans_variant": "icl_split_guard",
+    "pgmeans_variant": "train_dipoles",
+    "dpmeans_variant": "lambda_path_ch",
+    "dp_lambda": 10.0,
+    "dp_radius_multiplier": 1.25,
+    "dp_lambda_floor": 2.5,
+    "hdbscan_postassign": true,
+    "hdbscan_mahalanobis_radius": 4.0,
+    "dp_min_cluster_size": 20,
+    "dp_lambda_multipliers": [
+      1.5,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0,
+      3.25,
+      4.0,
+      4.5,
+      5.5,
+      6.0
+    ],
+    "xmeans_bic_penalty_factor": 2.0,
+    "rpv_ms": 1.5,
+    "stability_seeds": 10,
+    "sensitivity_thresholds": [
+      3.5,
+      4.0,
+      4.5
+    ],
+    "sensitivity_pcs": [
+      2,
+      3,
+      5
+    ]
+  },
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "methods": [
+    "K-means",
+    "Fuzzy C-means",
+    "SOM",
+    "G-means",
+    "GMM-ICL",
+    "X-means",
+    "PG-means",
+    "HDBSCAN",
+    "DP-means"
+  ],
+  "datasets": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "method_variants": {
+    "PG-means": "Projected KS on a disjoint holdout using training-derived centroid contrasts, PCA and random projections",
+    "GMM-ICL": "Minimum BIC + 2 * soft classification entropy; raw BIC baseline",
+    "G-means": "Projected Anderson-Darling and local soft-ICL split criterion; Ashman D diagnostic",
+    "HDBSCAN": "Raw noise assignments with optional Mahalanobis boundary reassignment",
+    "DP-means": "Microcluster merging and Calinski-Harabasz penalty selection on a fixed grid"
+  },
+  "reference_execution": {
+    "date": "2026-11-22",
+    "run_id": "20261122T060055_422939Z",
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "validation": {
+      "status": "COMPLETE",
+      "number_recordings": 5,
+      "recordings": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "seeds_per_method": 10,
+      "methods": 9,
+      "tables": {
+        "seed_stability.csv": 45,
+        "parameter_sensitivity.csv": 270,
+        "method_parameter_sensitivity.csv": 70,
+        "onset_alignment_sensitivity.csv": 15,
+        "polarity_sensitivity.csv": 15,
+        "reference_label_permutation_control.csv": 10
+      },
+      "python": "3.13.18",
+      "sklearn": "1.6.1"
+    },
+    "figure_count": 87,
+    "source_sha256": {
+      "1": "e559eca84bd0fc75b6543997759caa6fb7720357f75f6cce93fdcb08d5be657b",
+      "2": "34c4df15348aa2f3e7b98ce4cccb4cf5a5743d76010f2eaa2de7b6e02c3f396e",
+      "3": "2819b28b8896e7e068c47216a5a9363bd159ac33c184d35595302cf6de0275ad",
+      "4": "ed83503c57400704fde7b8ab158ec5f3c1acac70b9f58a4888c9bf8bce89dad1",
+      "5": "c004968e4278dc821f7b5079088145ceba3637ab7eb573269a37a287ad5e023e"
+    },
+    "results_archive_sha256": "57166309bf7c8c3a16032361cebb4a3af0ba3d1ac98da98ba89c6e31edd6822a"
+  },
+  "feature_holdout": {
+    "split": "First 70% of detected events for training",
+    "configurations": [
+      "db4-KS2-weighted-PCA5",
+      "db4-KS10",
+      "Haar-KS10"
+    ],
+    "k_grid": [
+      1,
+      8
+    ],
+    "criterion": "BIC + 2 * soft classification entropy",
+    "baseline": "raw BIC"
+  }
+}
